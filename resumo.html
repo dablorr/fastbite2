@@ -1,0 +1,298 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Resumo do Pedido - FastBite</title>
+  <link rel="stylesheet" href="./css/styles.css" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/aos/2.3.1/aos.css" />
+  <style>
+    /* Ajustes específicos para o resumo usando seu CSS base */
+
+    /* Container principal do resumo */
+    .resumo-container {
+      max-width: 600px;
+      margin: calc(5 * var(--spacing-unit)) auto;
+      padding: calc(2 * var(--spacing-unit));
+      background: var(--secondary-bg);
+      border-radius: var(--border-radius-soft);
+      box-shadow: 0 2px 8px var(--shadow-light);
+      animation: fadeInSlideUp 0.8s ease-out forwards;
+    }
+
+    /* Título azul seguindo a variável */
+    .titulo {
+      font-size: 2rem;
+      font-weight: 700;
+      margin-bottom: calc(1.5 * var(--spacing-unit));
+      text-align: center;
+      color: var(--accent-blue);
+      letter-spacing: -0.02em;
+    }
+
+    /* Linha de cada item */
+    .item-linha {
+      display: flex;
+      justify-content: space-between;
+      padding: 0.75rem 0;
+      border-bottom: 1px solid #ddd;
+      font-weight: 500;
+      color: var(--text-dark);
+    }
+
+    /* Total do pedido */
+    .total-resumo {
+      font-size: 1.25rem;
+      font-weight: 700;
+      text-align: right;
+      margin-top: calc(1.5 * var(--spacing-unit));
+      color: var(--accent-blue);
+    }
+
+    /* Botões do resumo */
+    .botoes-resumo {
+      display: flex;
+      justify-content: space-between;
+      margin-top: calc(2 * var(--spacing-unit));
+      gap: var(--spacing-unit);
+    }
+
+    .btn {
+      flex: 1;
+      font-size: 1.2rem;
+      padding: calc(1 * var(--spacing-unit)) 0;
+      border-radius: var(--border-radius-soft);
+      border: none;
+      cursor: pointer;
+      user-select: none;
+      text-align: center;
+      text-decoration: none;
+      box-shadow: 0 6px 15px rgba(0, 122, 255, 0.3);
+      transition: background-color 0.3s ease, transform 0.2s ease, box-shadow 0.3s ease;
+      font-weight: 600;
+    }
+
+    .btn-primary {
+      background-color: var(--accent-blue);
+      color: var(--text-light);
+    }
+    .btn-primary:hover,
+    .btn-primary:focus {
+      background-color: var(--accent-blue-hover);
+      outline: none;
+      box-shadow: 0 8px 20px rgba(0, 110, 230, 0.5);
+      transform: translateY(-2px);
+    }
+
+    /* Modal overlay e modal conforme seu CSS */
+    #modal-overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.3);
+      display: none;
+      justify-content: center;
+      align-items: center;
+      z-index: 9999;
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+    }
+
+    .modal {
+      background: var(--secondary-bg);
+      border-radius: var(--border-radius-soft);
+      padding: calc(2 * var(--spacing-unit));
+      max-width: 400px;
+      width: 90%;
+      box-shadow: 0 10px 15px rgba(0, 0, 0, 0.1);
+      text-align: center;
+      font-family: 'Inter', sans-serif;
+      color: var(--text-dark);
+      user-select: none;
+      font-weight: 500;
+      font-size: 1.1rem;
+    }
+
+    .modal h2 {
+      margin-bottom: calc(1.25 * var(--spacing-unit));
+      font-weight: 700;
+      color: var(--accent-blue);
+      font-size: 1.5rem;
+      letter-spacing: -0.02em;
+    }
+
+    .modal-opcoes button {
+      display: block;
+      width: 100%;
+      margin: 0.5rem 0;
+      padding: 0.75rem;
+      background-color: var(--accent-blue);
+      color: var(--text-light);
+      border: none;
+      border-radius: 14px;
+      font-size: 1.1rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background-color 0.3s ease, box-shadow 0.3s ease, transform 0.15s ease;
+      box-shadow: 0 4px 8px rgba(0, 122, 255, 0.3);
+      user-select: none;
+    }
+
+    .modal-opcoes button:hover,
+    .modal-opcoes button:focus {
+      background-color: var(--accent-blue-hover);
+      box-shadow: 0 6px 15px rgba(0, 81, 168, 0.5);
+      outline: none;
+      transform: translateY(-2px);
+    }
+
+    .btn-fechar {
+      margin-top: calc(1 * var(--spacing-unit));
+      background: transparent;
+      color: var(--text-dark);
+      border: none;
+      font-size: 0.9rem;
+      cursor: pointer;
+      transition: color 0.3s ease;
+      user-select: none;
+    }
+    .btn-fechar:hover,
+    .btn-fechar:focus {
+      color: var(--accent-blue);
+      outline: none;
+    }
+
+    /* Popup de notificação */
+    .popup-notificacao {
+      position: fixed;
+      bottom: 24px;
+      left: 50%;
+      transform: translateX(-50%) translateY(100%);
+      background: var(--secondary-bg);
+      color: var(--accent-blue);
+      padding: calc(1 * var(--spacing-unit)) calc(1.5 * var(--spacing-unit));
+      border-radius: var(--border-radius-soft);
+      box-shadow: 0 8px 24px rgba(0, 122, 255, 0.2);
+      font-weight: 600;
+      font-size: 1rem;
+      min-width: 260px;
+      max-width: 90vw;
+      text-align: center;
+      z-index: 10000;
+      opacity: 0;
+      pointer-events: none;
+      user-select: none;
+      box-sizing: border-box;
+      transition: opacity 0.4s ease, transform 0.4s ease;
+    }
+
+    .popup-notificacao.show {
+      opacity: 1;
+      pointer-events: auto;
+      transform: translateX(-50%) translateY(0);
+    }
+  </style>
+</head>
+<body>
+  <header class="header" style="
+    background-color: rgba(255, 255, 255, 0.8);
+    backdrop-filter: blur(10px);
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    padding: 16px 32px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  ">
+    <div class="logo" tabindex="0" style="color: #007aff; font-weight: 700; font-size: 1.6rem; letter-spacing: -0.02em;">
+      FastBite
+    </div>
+  </header>
+
+  <main class="main-content">
+    <section class="resumo-container" data-aos="fade-up">
+      <h1 class="titulo">Resumo do Pedido</h1>
+      <div id="cart-items-summary"></div>
+      <div id="cart-total-summary" class="total-resumo"></div>
+
+      <div class="botoes-resumo">
+        <a href="./index.html" class="btn btn-primary" role="button">Voltar ao Menu</a>
+        <button class="btn btn-primary" id="btn-pagamento">Formas de Pagamento</button>
+      </div>
+    </section>
+  </main>
+
+  <div id="modal-overlay" class="modal-overlay" aria-hidden="true" role="dialog" aria-modal="true">
+    <div class="modal" role="document">
+      <h2>Escolha uma forma de pagamento</h2>
+      <div class="modal-opcoes">
+        <button type="button" onclick="selecionarPagamento('PIX')">PIX</button>
+        <button type="button" onclick="selecionarPagamento('Cartão de Crédito')">Cartão de Crédito</button>
+        <button type="button" onclick="selecionarPagamento('Cartão de Débito')">Cartão de Débito</button>
+        <button type="button" onclick="selecionarPagamento('Vale-Refeição')">Vale-Refeição</button>
+      </div>
+      <button onclick="fecharModal()" class="btn-fechar">Fechar</button>
+    </div>
+  </div>
+
+  <div id="notification-popup" class="popup-notificacao" role="alert" aria-live="assertive"></div>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/aos/2.3.1/aos.js"></script>
+  <script>
+    AOS.init();
+
+    const cartItems = JSON.parse(localStorage.getItem('resumoPedido')) || [];
+
+    const cartTotal = cartItems.reduce((total, item) => total + Number(item.preco), 0);
+
+    function formatarPreco(valor) {
+      return valor.toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' });
+    }
+
+    function exibirResumo() {
+      const container = document.getElementById('cart-items-summary');
+      container.innerHTML = '';
+
+      if (cartItems.length === 0) {
+        container.innerHTML = '<p class="empty-cart">Nenhum item no pedido.</p>';
+      } else {
+        cartItems.forEach(item => {
+          const div = document.createElement('div');
+          div.className = 'item-linha';
+          div.innerHTML = `<span>${item.nome}</span><span>${formatarPreco(Number(item.preco))}</span>`;
+          container.appendChild(div);
+        });
+      }
+
+      document.getElementById('cart-total-summary').textContent = `Total: ${formatarPreco(cartTotal)}`;
+    }
+
+    document.getElementById('btn-pagamento').addEventListener('click', () => {
+      document.getElementById('modal-overlay').style.display = 'flex';
+      document.getElementById('modal-overlay').setAttribute('aria-hidden', 'false');
+    });
+
+    function fecharModal() {
+      document.getElementById('modal-overlay').style.display = 'none';
+      document.getElementById('modal-overlay').setAttribute('aria-hidden', 'true');
+    }
+
+    function selecionarPagamento(opcao) {
+      mostrarNotificacao(`Você selecionou: ${opcao}`);
+      fecharModal();
+    }
+
+    function mostrarNotificacao(mensagem) {
+      const popup = document.getElementById('notification-popup');
+      popup.textContent = mensagem;
+      popup.classList.add('show');
+
+      setTimeout(() => {
+        popup.classList.remove('show');
+      }, 3000);
+    }
+
+    window.onload = exibirResumo;
+  </script>
+</body>
+</html>

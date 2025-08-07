@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>FastBite - Comida Rápida e Saborosa</title>
+  <link rel="stylesheet" href="./css/styles.css" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/aos/2.3.1/aos.css" />
+</head>
+<body>
+
+  <!-- Pop-up de notificação -->
+  <div id="notification-popup" role="alert" aria-live="assertive" aria-atomic="true" style="display:none;">
+    <p id="notification-message"></p>
+  </div>
+
+  <header>
+    <div class="logo" tabindex="0" style="font-weight: 700; font-size: 1.8rem; color: #007aff;">FastBite</div>
+    <nav aria-label="Menu de navegação principal">
+      <a href="#menu" tabindex="0">Cardápio</a>
+      <a href="#about" tabindex="0">Sobre Nós</a>
+      <a href="#contact" tabindex="0">Contato</a>
+      <a href="./carrinho.html" id="cart-btn" tabindex="0">Carrinho (<span id="cart-count">0</span>)</a>
+    </nav>
+  </header>
+  <main>
+    <section class="hero" role="banner" aria-label="Banner principal do FastBite" style="text-align:center; padding: 48px 16px;">
+      <h1>Comida rápida, sabor que conquista</h1>
+      <p>Experimente os melhores lanches artesanais preparados na hora para você.</p>
+      <button class="btn-primary" onclick="alert('Em breve, peça online!')" aria-label="Faça seu pedido online">Peça Agora</button>
+    </section>
+
+    <section id="menu" aria-label="Cardápio principal" style="max-width: 960px; margin: 0 auto;">
+      <h2>Nossos Produtos</h2>
+      <div class="menu-grid" id="menuGrid">
+        <!-- Produtos serão carregados dinamicamente aqui -->
+      </div>
+    </section>
+
+    <section id="about" aria-label="Sobre a empresa FastBite" style="max-width: 720px; margin: 48px auto; font-size: 1.1rem; color: #444;">
+      <h2>Sobre Nossa Empresa</h2>
+      <p>
+        A FastBite é uma rede de fast food fundada em 2015, dedicada a oferecer lanches deliciosos, feitos com ingredientes selecionados e preparados na hora.
+        Valorizamos a qualidade, agilidade e o atendimento a nossos clientes. Estamos presentes em várias cidades com equipes treinadas para deixar sua experiência saborosa e rápida.
+      </p>
+    </section>
+
+    <section id="contact" aria-label="Contato da FastBite" class="contact" style="max-width: 720px; margin: 48px auto;">
+      <h3>Contato</h3>
+      <p>Telefone: <a href="tel:+5521999998888">(21) 99999-8888</a></p>
+      <p>Email: <a href="mailto:contato@fastbite.com.br">contato@fastbite.com.br</a></p>
+      <p>Endereço: Rua das Delícias, 123 - Rio de Janeiro, RJ</p>
+      <div style="text-align: center; margin-top: 24px;">
+        <a href="./atendimento.html" class="btn-primary" aria-label="Ir para a página de atendimento ao cliente">Fale Conosco</a>
+      </div>
+    </section>
+  </main>
+
+  <footer role="contentinfo" style="text-align:center; margin: 48px 0; color:#666;">
+    &copy; 2015 FastBite - Todos os direitos reservados.
+  </footer>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/aos/2.3.1/aos.js"></script>
+  <script>
+    AOS.init();
+
+    const API_BASE = 'http://localhost:3000/api';
+
+    function formatarPreco(valor) {
+      return valor.toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' });
+    }
+
+    // Carrega os itens do carrinho do localStorage ao iniciar
+    let cartItems = JSON.parse(localStorage.getItem('resumoPedido')) || [];
+
+    function criarCardProduto(produto, index) {
+      const card = document.createElement('article');
+      card.className = 'menu-card';
+      card.setAttribute('tabindex', '0');
+      card.setAttribute('aria-labelledby', `produto-${produto.produto_id}-titulo`);
+      card.setAttribute('aria-describedby', `produto-${produto.produto_id}-desc produto-${produto.produto_id}-preco`);
+      card.setAttribute('data-aos', 'fade-up');
+      card.style.animationDelay = `${1.2 + (index * 0.08)}s`;
+
+      const img = document.createElement('img');
+      img.src = produto.url_imagem || 'https://storage.googleapis.com/workspace-0f70711f-8b4e-4d94-86f1-2a93ccde5887/image/8e640c8c-8e66-496c-9b2c-2ccd59547e1a.png';
+      img.alt = produto.descricao || produto.nome;
+      card.appendChild(img);
+
+      const info = document.createElement('div');
+      info.className = 'menu-info';
+
+      const titulo = document.createElement('h3');
+      titulo.id = `produto-${produto.produto_id}-titulo`;
+      titulo.className = 'menu-title';
+      titulo.textContent = produto.nome;
+      info.appendChild(titulo);
+
+      const desc = document.createElement('p');
+      desc.id = `produto-${produto.produto_id}-desc`;
+      desc.className = 'menu-description';
+      desc.textContent = produto.descricao || 'Descrição não disponível.';
+      info.appendChild(desc);
+
+      const preco = document.createElement('div');
+      preco.id = `produto-${produto.produto_id}-preco`;
+      preco.className = 'menu-price';
+      preco.textContent = formatarPreco(produto.preco);
+      info.appendChild(preco);
+
+      const btn = document.createElement('button');
+      btn.className = 'btn-order';
+      btn.textContent = 'Pedir';
+      btn.setAttribute('aria-label', `Pedir ${produto.nome}`);
+      btn.onclick = () => {
+        adicionarAoCarrinho(produto);
+      };
+      info.appendChild(btn);
+
+      card.appendChild(info);
+
+      return card;
+    }
+
+    function adicionarAoCarrinho(produto) {
+      cartItems.push(produto);
+      localStorage.setItem('resumoPedido', JSON.stringify(cartItems)); // Salva no localStorage
+      atualizarContadorCarrinho();
+      showNotification(`${produto.nome} foi adicionado ao seu carrinho!`);
+    }
+
+    function atualizarContadorCarrinho() {
+      document.getElementById('cart-count').textContent = cartItems.length;
+    }
+
+    function showNotification(message) {
+      const popup = document.getElementById('notification-popup');
+      const msg = document.getElementById('notification-message');
+      msg.textContent = message;
+
+      // Mostrar popup com animação
+      popup.style.display = 'block';
+      void popup.offsetWidth; // Força reflow para ativar a transição
+      popup.classList.add('show');
+
+      // Esconder após 3 segundos
+      setTimeout(() => {
+        popup.classList.remove('show');
+        setTimeout(() => {
+          popup.style.display = 'none';
+        }, 400);
+      }, 3000);
+    }
+
+    async function carregarProdutos() {
+      try {
+        const response = await fetch(`${API_BASE}/products`);
+        if (!response.ok) throw new Error('Erro ao buscar produtos');
+        const categorias = await response.json();
+
+        const menuGridContainer = document.getElementById('menuGrid');
+        menuGridContainer.innerHTML = '';
+
+        let productIndex = 0;
+
+        categorias.forEach(categoria => {
+          const tituloCat = document.createElement('h3');
+          tituloCat.textContent = categoria.nome;
+          tituloCat.style.color = '#222';
+          tituloCat.style.fontWeight = '600';
+          tituloCat.style.fontSize = '1.5rem';
+          tituloCat.style.letterSpacing = '-0.02em';
+          tituloCat.style.marginTop = '32px';
+          tituloCat.style.animationDelay = `${1.1 + (productIndex * 0.02)}s`;
+          menuGridContainer.appendChild(tituloCat);
+
+          const categoryProductsGrid = document.createElement('div');
+          categoryProductsGrid.className = 'category-products-grid';
+          categoryProductsGrid.style.display = 'grid';
+          categoryProductsGrid.style.gridTemplateColumns = 'repeat(auto-fit,minmax(240px,1fr))';
+          categoryProductsGrid.style.gap = '20px';
+
+          categoria.produtos.forEach(produto => {
+            const card = criarCardProduto(produto, productIndex);
+            categoryProductsGrid.appendChild(card);
+            productIndex++;
+          });
+
+          menuGridContainer.appendChild(categoryProductsGrid);
+        });
+      } catch (error) {
+        console.error('Erro carregando produtos:', error);
+        const menuGridContainer = document.getElementById('menuGrid');
+        menuGridContainer.innerHTML = '<p style="color: red; text-align: center;">Não foi possível carregar o cardápio no momento. Tente novamente mais tarde.</p>';
+      }
+    }
+
+    window.onload = () => {
+      carregarProdutos();
+      atualizarContadorCarrinho(); // Garante que o contador do carrinho seja atualizado ao carregar a página
+    };
+  </script>
+</body>
+</html>

@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>FastBite - Seu Carrinho</title>
+  <link rel="stylesheet" href="./css/styles.css" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/aos/2.3.1/aos.css" />
+</head>
+<body>
+  <header>
+    <div class="logo" tabindex="0" style=" color:007aff;">FastBite</div>
+    <nav aria-label="Menu de navegação principal">
+      <a href="./index.html" tabindex="0">Página Principal</a>
+    </nav>
+  </header>
+
+  <main>
+    <section class="cart-container" data-aos="fade-up">
+      <h1>Seu Carrinho</h1>
+
+      <a href="./index.html" id="btn-voltar" class="floating-btn">&larr; Voltar para a página principal</a>
+
+      <div id="cart-items" aria-live="polite" aria-relevant="additions removals"></div>
+      <p id="cart-total">Total: R$ 0,00</p>
+
+      <div class="cart-actions">
+        <button class="btn-primary floating-btn" id="btn-finalizar" disabled>Finalizar Pedido</button>
+        <button class="btn-outline floating-btn" id="btn-limpar" disabled>Limpar Carrinho</button>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    &copy; 2015 FastBite - Todos os direitos reservados.
+  </footer>
+
+  <div id="modal-overlay" role="dialog" aria-modal="true" aria-labelledby="modal-title" aria-describedby="modal-desc" tabindex="-1">
+    <div id="modal">
+      <h2 id="modal-title">Confirmar Limpeza</h2>
+      <p id="modal-desc">Tem certeza que deseja limpar todo o carrinho?</p>
+      <div id="modal-buttons">
+        <button id="btn-confirmar" type="button" class="btn-danger">Sim, limpar</button>
+        <button id="btn-cancelar" type="button" class="btn-secondary">Cancelar</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/aos/2.3.1/aos.js"></script>
+  <script>
+    AOS.init();
+
+    function formatarPreco(valor) {
+      return valor.toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' });
+    }
+
+    let cartItems = JSON.parse(localStorage.getItem('resumoPedido')) || [];
+
+    const cartItemsContainer = document.getElementById('cart-items');
+    const cartTotalEl = document.getElementById('cart-total');
+    const btnFinalizar = document.getElementById('btn-finalizar');
+    const btnLimpar = document.getElementById('btn-limpar');
+
+    const modalOverlay = document.getElementById('modal-overlay');
+    const btnConfirmar = document.getElementById('btn-confirmar');
+    const btnCancelar = document.getElementById('btn-cancelar');
+
+    function atualizarCarrinho() {
+      cartItemsContainer.innerHTML = '';
+
+      if (cartItems.length === 0) {
+        cartItemsContainer.innerHTML = '<p class="empty-cart">Seu carrinho está vazio</p>';
+        cartTotalEl.textContent = 'Total: R$ 0,00';
+        btnFinalizar.disabled = true;
+        btnFinalizar.classList.add('disabled');
+        btnLimpar.disabled = true;
+        btnLimpar.classList.add('disabled');
+        return;
+      }
+
+      btnFinalizar.disabled = false;
+      btnFinalizar.classList.remove('disabled');
+      btnLimpar.disabled = false;
+      btnLimpar.classList.remove('disabled');
+
+      let total = 0;
+
+      cartItems.forEach((item, index) => {
+        total += parseFloat(item.preco);
+        const itemDiv = document.createElement('div');
+        itemDiv.className = 'cart-item';
+        itemDiv.setAttribute('data-aos', 'fade-up');
+        itemDiv.style.animationDelay = `${index * 0.08}s`;
+        itemDiv.innerHTML = `
+          ${item.nome} - ${formatarPreco(item.preco)}
+          <button aria-label="Remover ${item.nome} do carrinho" onclick="removerItem(${index})">&times;</button>
+        `;
+        cartItemsContainer.appendChild(itemDiv);
+      });
+
+      cartTotalEl.textContent = `Total: ${formatarPreco(total)}`;
+    }
+
+    function removerItem(index) {
+      cartItems.splice(index, 1);
+      localStorage.setItem('resumoPedido', JSON.stringify(cartItems));
+      atualizarCarrinho();
+    }
+
+    btnFinalizar.addEventListener('click', () => {
+      if (cartItems.length === 0) {
+        alert('Seu carrinho está vazio!');
+        return;
+      }
+      window.location.href = './resumo.html';
+    });
+
+    btnLimpar.addEventListener('click', () => {
+      if (cartItems.length === 0) {
+        alert('Seu carrinho já está vazio!');
+        return;
+      }
+      modalOverlay.style.display = 'flex';
+      modalOverlay.focus();
+    });
+
+    btnCancelar.addEventListener('click', fecharModal);
+    btnConfirmar.addEventListener('click', () => {
+      cartItems = [];
+      localStorage.removeItem('resumoPedido');
+      atualizarCarrinho();
+      fecharModal();
+    });
+
+    function fecharModal() {
+      modalOverlay.style.display = 'none';
+      btnLimpar.focus();
+    }
+
+    modalOverlay.addEventListener('click', (e) => {
+      if (e.target === modalOverlay) fecharModal();
+    });
+
+    window.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && modalOverlay.style.display === 'flex') {
+        fecharModal();
+      }
+    });
+
+    window.onload = atualizarCarrinho;
+  </script>
+</body>
+</html>

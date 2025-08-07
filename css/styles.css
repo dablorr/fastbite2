@@ -1,0 +1,734 @@
+/* MultipleFiles/styles.css */
+
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap');
+
+:root {
+  --primary-bg: #f5f5f7; /* Fundo claro, similar ao da Apple */
+  --secondary-bg: #ffffff; /* Fundo de cards e seções */
+  --text-dark: #1d1d1f; /* Texto principal escuro */
+  --text-light: #ffffff; /* Texto claro em fundos escuros */
+  --accent-blue: #007aff; /* Azul de destaque, similar ao da Apple */
+  --accent-blue-hover: #006ee6; /* Azul de destaque ao hover */
+  --shadow-light: rgba(0, 0, 0, 0.08); /* Sombra suave */
+  --shadow-medium: rgba(0, 0, 0, 0.15); /* Sombra um pouco mais pronunciada */
+  --border-radius-soft: 10px;
+  --spacing-unit: 16px;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: 'Inter', sans-serif; /* Fonte moderna e limpa */
+  background: var(--primary-bg);
+  color: var(--text-dark);
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  min-height: 100vh; /* Garante altura mínima da viewport */
+  display: flex;
+  flex-direction: column;
+  overflow-x: hidden; /* Evita rolagem horizontal indesejada */
+}
+
+a {
+  color: var(--accent-blue);
+  text-decoration: none;
+  transition: color 0.3s ease;
+}
+a:hover,
+a:focus {
+  color: var(--accent-blue-hover);
+  text-decoration: underline;
+  outline-offset: 2px;
+}
+
+header {
+  background: var(--secondary-bg); /* Fundo branco para o cabeçalho */
+  color: var(--text-dark);
+  padding: var(--spacing-unit) calc(2 * var(--spacing-unit));
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  box-shadow: 0 2px 8px var(--shadow-light); /* Sombra mais suave */
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  backdrop-filter: blur(10px); /* Efeito de desfoque para o cabeçalho */
+  background-color: rgba(255, 255, 255, 0.8); /* Fundo semi-transparente */
+}
+
+header .logo {
+  font-size: 1.6rem; /* Tamanho um pouco menor */
+  font-weight: 700;
+  letter-spacing: -0.02em; /* Ajuste para um visual mais "Apple" */
+  user-select: none;
+  text-transform: none; /* Sem uppercase */
+  color: var(--accent-blue);
+}
+
+nav {
+  display: flex;
+  gap: calc(1.5 * var(--spacing-unit));
+}
+
+nav a {
+  font-weight: 500; /* Peso da fonte mais leve */
+  font-size: 0.95rem;
+  padding: calc(0.5 * var(--spacing-unit)) var(--spacing-unit);
+  border-radius: 6px;
+  transition: background-color 0.3s ease, color 0.3s ease;
+  color: var(--text-dark); /* Cor do texto padrão */
+}
+nav a:hover,
+nav a:focus {
+  background-color: var(--primary-bg); /* Fundo claro ao hover */
+  color: var(--accent-blue); /* Texto azul ao hover */
+  outline: none;
+}
+
+main {
+  flex-grow: 1; /* Faz o main crescer para empurrar o footer para baixo */
+  max-width: 1000px; /* Largura um pouco menor para um visual mais contido */
+  margin: calc(3 * var(--spacing-unit)) auto calc(4 * var(--spacing-unit));
+  padding: 0 calc(1.5 * var(--spacing-unit));
+}
+
+/* === Estilos do Carrinho === */
+
+.cart-container {
+  max-width: 800px;
+  margin: calc(3 * var(--spacing-unit)) auto; /* Ajuste para centralizar e dar espaçamento */
+  padding: calc(2.5 * var(--spacing-unit));
+  background: var(--secondary-bg);
+  border-radius: var(--border-radius-soft);
+  box-shadow: 0 4px 20px var(--shadow-light);
+  opacity: 0; /* Para animação de entrada */
+  transform: translateY(20px); /* Para animação de entrada */
+  animation: fadeInSlideUp 0.8s ease-out forwards; /* Animação de entrada */
+  animation-delay: 0.2s;
+}
+
+.cart-container h1 {
+  font-size: 2.2rem;
+  font-weight: 700;
+  color: var(--text-dark);
+  margin-bottom: calc(2 * var(--spacing-unit));
+  text-align: center;
+  letter-spacing: -0.02em;
+}
+
+#btn-voltar {
+  display: inline-block;
+  margin-bottom: 24px;
+  background-color: var(--accent-blue);
+  color: var(--text-light);
+  border: none;
+  padding: 10px 18px;
+  font-size: 1rem;
+  border-radius: var(--border-radius-soft);
+  cursor: pointer;
+  transition: background-color 0.3s ease, transform 0.2s ease;
+  user-select: none;
+  text-decoration: none;
+  user-select: none;
+}
+#btn-voltar:hover,
+#btn-voltar:focus {
+  background-color: var(--accent-blue-hover);
+  outline: none;
+  text-decoration: none;
+  transform: translateY(-2px);
+}
+
+#cart-items {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  margin-bottom: 24px;
+}
+
+.cart-item {
+  background: var(--secondary-bg);
+  padding: 12px 16px;
+  border-radius: var(--border-radius-soft);
+  box-shadow: 0 2px 8px var(--shadow-light);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-weight: 500;
+  font-size: 1.05rem;
+  transition: background-color 0.3s ease;
+}
+.cart-item:hover {
+  background-color: #e6f0ff; /* Um azul bem suave ao hover */
+}
+.cart-item button {
+  background: var(--accent-blue);
+  border: none;
+  color: var(--text-light);
+  font-weight: 700;
+  font-size: 1.1rem;
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  cursor: pointer;
+  user-select: none;
+  transition: background-color 0.3s ease, transform 0.2s ease;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.cart-item button:hover,
+.cart-item button:focus {
+  background-color: var(--accent-blue-hover);
+  outline: none;
+  transform: translateY(-1px);
+}
+
+.empty-cart {
+  text-align: center;
+  color: #666;
+  font-style: italic;
+  padding: 20px;
+  border: 1px dashed #ccc;
+  border-radius: var(--border-radius-soft);
+}
+
+#cart-total {
+  font-weight: 700;
+  font-size: 1.3rem;
+  color: var(--accent-blue);
+  text-align: right;
+  margin-bottom: 32px;
+}
+
+.btn-primary {
+  width: 100%;
+  font-size: 1.2rem;
+  padding: 16px 0;
+  border-radius: var(--border-radius-soft);
+  background-color: var(--accent-blue);
+  color: var(--text-light);
+  border: none;
+  cursor: pointer;
+  user-select: none;
+  box-shadow: 0 6px 15px rgba(0, 122, 255, 0.3);
+  transition: background-color 0.3s ease, transform 0.2s ease, box-shadow 0.3s ease;
+}
+.btn-primary:hover,
+.btn-primary:focus {
+  background-color: var(--accent-blue-hover);
+  outline: none;
+  box-shadow: 0 8px 20px rgba(0, 110, 230, 0.5);
+  transform: translateY(-2px);
+}
+
+/* Botão Limpar Carrinho */
+#btn-limpar {
+  background-color: #ff3b30; /* Vermelho para ação de exclusão */
+  margin-top: 12px;
+  box-shadow: 0 6px 15px rgba(255, 59, 48, 0.3);
+  font-weight: 600;
+  font-size: 1.15rem;
+  border-radius: var(--border-radius-soft);
+  border: none;
+  color: var(--text-light);
+  cursor: pointer;
+  user-select: none;
+  transition: background-color 0.3s ease, transform 0.2s ease, box-shadow 0.3s ease;
+  width: 100%;
+  padding: 16px 0;
+  box-sizing: border-box;
+}
+
+#btn-limpar:hover,
+#btn-limpar:focus {
+  background-color: #cc2b24; /* Vermelho mais escuro ao hover */
+  outline: none;
+  box-shadow: 0 8px 20px rgba(255, 59, 48, 0.5);
+  transform: translateY(-2px);
+}
+
+/* === Estilos do Modal Atualizados === */
+
+#modal-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0,0,0,0.3); /* Fundo mais escuro para destacar */
+  display: none; /* Escondido por padrão */
+  justify-content: center;
+  align-items: center;
+  z-index: 9999;
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+}
+
+#modal {
+  background: var(--secondary-bg);
+  border-radius: 16px;
+  padding: 24px 32px;
+  max-width: 400px;
+  width: 90%;
+  box-shadow: 0 10px 15px rgba(0, 0, 0, 0.1);
+  text-align: center;
+  font-family: 'Inter', sans-serif;
+  color: var(--text-dark);
+  user-select: none;
+  font-weight: 500;
+  font-size: 1.1rem;
+}
+
+/* Título do modal */
+#modal h2 {
+  margin-bottom: 20px;
+  font-weight: 700;
+  color: var(--accent-blue);
+  font-size: 1.5rem;
+}
+
+/* Botões das formas de pagamento */
+#modal-buttons {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin-bottom: 12px;
+}
+
+/* Forças totais para os botões de formas de pagamento ficarem sólidos */
+#modal-buttons button {
+  background-color: var(--accent-blue) !important;
+  color: var(--text-light) !important;
+  opacity: 1 !important;
+  border: none !important;
+  box-shadow: 0 4px 12px rgba(0, 122, 255, 0.3) !important;
+  cursor: pointer !important;
+  transition: background-color 0.3s ease !important;
+  user-select: none !important;
+  /* Remove qualquer background transparente que venha de cima */
+  background-image: none !important;
+}
+
+/* Hover e focus */
+#modal-buttons button:hover,
+#modal-buttons button:focus {
+  background-color: var(--accent-blue-hover) !important;
+  outline: none !important;
+  box-shadow: 0 6px 18px rgba(0, 110, 230, 0.5) !important;
+  transform: translateY(-2px) !important;
+  opacity: 1 !important;
+}
+
+
+/* Botão fechar */
+#btn-cancelar {
+  margin-top: 12px;
+  background: transparent;
+  color: var(--text-dark);
+  border: none;
+  font-size: 1rem;
+  cursor: pointer;
+  transition: color 0.3s ease;
+  user-select: none;
+}
+#btn-cancelar:hover,
+#btn-cancelar:focus {
+  color: var(--accent-blue);
+  outline: none;
+}
+
+/* Resto do seu CSS (menu, hero, footer, etc) continua aqui... */
+
+/* --- Mantive o resto exatamente como você enviou --- */
+
+/* Animations, responsive, etc, iguais ao seu código original */
+
+.hero {
+  text-align: center;
+  padding: calc(4 * var(--spacing-unit)) calc(2 * var(--spacing-unit));
+  background: linear-gradient(135deg, var(--accent-blue), #5ac8fa); /* Gradiente de azul */
+  border-radius: var(--border-radius-soft);
+  color: var(--text-light);
+  box-shadow: 0 8px 20px var(--shadow-medium); /* Sombra mais pronunciada */
+  opacity: 0; /* Para animação de entrada */
+  transform: translateY(20px); /* Para animação de entrada */
+  animation: fadeInSlideUp 0.8s ease-out forwards; /* Animação de entrada */
+  animation-delay: 0.2s;
+}
+
+/* ... (continua igual ao original) ... */
+
+
+
+.hero {
+  text-align: center;
+  padding: calc(4 * var(--spacing-unit)) calc(2 * var(--spacing-unit));
+  background: linear-gradient(135deg, var(--accent-blue), #5ac8fa); /* Gradiente de azul */
+  border-radius: var(--border-radius-soft);
+  color: var(--text-light);
+  box-shadow: 0 8px 20px var(--shadow-medium); /* Sombra mais pronunciada */
+  opacity: 0; /* Para animação de entrada */
+  transform: translateY(20px); /* Para animação de entrada */
+  animation: fadeInSlideUp 0.8s ease-out forwards; /* Animação de entrada */
+  animation-delay: 0.2s;
+}
+
+.hero h1 {
+  font-size: 2.8rem; /* Tamanho ajustado */
+  margin-bottom: var(--spacing-unit);
+  line-height: 1.2;
+  font-weight: 700;
+  letter-spacing: -0.03em;
+}
+
+.hero p {
+  font-size: 1.15rem;
+  margin-bottom: calc(2 * var(--spacing-unit));
+  opacity: 0.9;
+}
+
+.btn-primary {
+  background: var(--text-light);
+  color: var(--accent-blue);
+  padding: var(--spacing-unit) calc(2 * var(--spacing-unit));
+  border: none;
+  border-radius: 8px;
+  font-weight: 600;
+  font-size: 1rem;
+  cursor: pointer;
+  transition: background-color 0.3s ease, color 0.3s ease, transform 0.2s ease, box-shadow 0.3s ease;
+  box-shadow: 0 4px 10px rgba(0, 122, 255, 0.2); /* Sombra azul suave */
+  text-transform: none; /* Sem uppercase */
+  letter-spacing: 0;
+  user-select: none;
+}
+.btn-primary:hover,
+.btn-primary:focus {
+  background-color: var(--accent-blue);
+  color: var(--text-light);
+  outline: none;
+  box-shadow: 0 6px 15px rgba(0, 122, 255, 0.3);
+  transform: translateY(-2px); /* Efeito de "levantar" */
+}
+
+/* Ajuste de espaçamento para todas as seções */
+section {
+  margin-top: calc(5 * var(--spacing-unit)); /* Aumentado o espaçamento superior */
+  margin-bottom: calc(5 * var(--spacing-unit)); /* Aumentado o espaçamento inferior */
+  padding: calc(2 * var(--spacing-unit));
+  background: var(--secondary-bg);
+  border-radius: var(--border-radius-soft);
+  box-shadow: 0 2px 8px var(--shadow-light);
+  opacity: 0; /* Para animação de entrada */
+  transform: translateY(20px); /* Para animação de entrada */
+  animation: fadeInSlideUp 0.8s ease-out forwards; /* Animação de entrada */
+}
+
+/* Atraso para cada seção para um efeito cascata */
+section:nth-of-type(1) { animation-delay: 0.4s; } /* Hero já tem 0.2s */
+section:nth-of-type(2) { animation-delay: 0.6s; } /* Cardápio */
+section:nth-of-type(3) { animation-delay: 0.8s; } /* Sobre Nós */
+section:nth-of-type(4) { animation-delay: 1.0s; } /* Contato */
+
+section h2 {
+  font-size: 2.2rem;
+  font-weight: 700;
+  color: var(--text-dark); /* Cor do texto principal */
+  margin-bottom: calc(2 * var(--spacing-unit));
+  text-align: center;
+  letter-spacing: -0.02em;
+}
+
+/* O .menu-grid principal agora é um container flex para as categorias */
+.menu-grid {
+  display: flex;
+  flex-direction: column; /* Categorias empilhadas verticalmente */
+  gap: calc(3 * var(--spacing-unit)); /* Espaçamento entre as categorias */
+}
+
+/* Container para os produtos dentro de cada categoria - ALTERAÇÃO para flexbox */
+.category-products-grid {
+  display: flex;
+  flex-wrap: wrap; /* Permite quebrar em múltiplas linhas */
+  justify-content: center; /* Centraliza horizontalmente */
+  gap: calc(2 * var(--spacing-unit)); /* Espaçamento entre cards */
+}
+
+/* Estilos para títulos de categoria dentro do menu-grid */
+.menu-grid > h3 { /* Seletor mais específico para títulos de categoria */
+  text-align: center; /* Centraliza o título da categoria */
+  margin-top: calc(2 * var(--spacing-unit)); /* Espaçamento superior */
+  margin-bottom: var(--spacing-unit); /* Espaçamento inferior */
+  font-size: 1.5rem;
+  font-weight: 600;
+  color: var(--text-dark);
+  letter-spacing: -0.02em;
+  opacity: 0; /* Para animação de entrada */
+  transform: translateY(10px); /* Para animação de entrada */
+  animation: fadeInSlideUp 0.6s ease-out forwards;
+  animation-delay: 0.9s; /* Atraso para aparecer depois das seções */
+}
+
+/* Cards do menu com ajuste de largura para layout em linha */
+.menu-card {
+  flex: 1 1 260px; /* Cresce e encolhe, base 260px */
+  max-width: 300px; /* Limita a largura máxima */
+  background: var(--secondary-bg);
+  border-radius: var(--border-radius-soft);
+  box-shadow: 0 4px 12px var(--shadow-light);
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+  opacity: 0; /* Para animação de entrada */
+  transform: translateY(10px);
+  animation: fadeInSlideUp 0.6s ease-out forwards;
+}
+
+.menu-card:hover,
+.menu-card:focus-within {
+  transform: translateY(-5px); /* Efeito de "levantar" mais sutil */
+  box-shadow: 0 8px 20px var(--shadow-medium);
+  outline: none;
+}
+
+.menu-card img {
+  width: 100%;
+  object-fit: cover;
+  height: 160px; /* Altura um pouco menor */
+  user-select: none;
+  background-color: #eee;
+  border-top-left-radius: var(--border-radius-soft);
+  border-top-right-radius: var(--border-radius-soft);
+}
+
+.menu-info {
+  padding: var(--spacing-unit) calc(1.5 * var(--spacing-unit));
+  flex-grow: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+.menu-title {
+  font-weight: 600;
+  font-size: 1.15rem;
+  margin-bottom: calc(0.5 * var(--spacing-unit));
+  color: var(--text-dark); /* Cor do texto principal */
+}
+.menu-description {
+  font-size: 0.9rem;
+  color: #666; /* Cor mais suave */
+  margin-bottom: var(--spacing-unit);
+  flex-grow: 1;
+}
+.menu-price {
+  font-weight: 700;
+  font-size: 1.1rem;
+  color: var(--accent-blue); /* Preço em azul de destaque */
+  margin-bottom: var(--spacing-unit);
+}
+
+.btn-order {
+  background: var(--accent-blue);
+  color: var(--text-light);
+  border: none;
+  border-radius: 6px;
+  padding: calc(0.75 * var(--spacing-unit)) calc(1.25 * var(--spacing-unit));
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color 0.3s ease, transform 0.2s ease;
+  user-select: none;
+  width: 100%;
+}
+.btn-order:hover,
+.btn-order:focus {
+  background-color: var(--accent-blue-hover);
+  outline: none;
+  transform: translateY(-1px); /* Efeito de "levantar" sutil */
+}
+
+/* Contact Section - Não precisa de margin-top/bottom extra se 'section' já tem */
+/* A classe .contact já é uma section, então as regras de 'section' se aplicam */
+.contact {
+  background: var(--secondary-bg);
+  border-radius: var(--border-radius-soft);
+  box-shadow: 0 4px 12px var(--shadow-light);
+  padding: calc(2 * var(--spacing-unit)) calc(1.5 * var(--spacing-unit));
+  max-width: 500px; /* Largura ajustada */
+  margin: calc(5 * var(--spacing-unit)) auto; /* Garante que o margin-top/bottom seja aplicado e centralize */
+}
+.contact h3 {
+  color: var(--text-dark);
+  margin-bottom: calc(1.5 * var(--spacing-unit));
+  text-align: center;
+  font-weight: 600;
+  font-size: 1.8rem;
+  letter-spacing: -0.02em;
+}
+.contact p {
+  font-size: 0.95rem;
+  margin-bottom: calc(0.75 * var(--spacing-unit));
+  text-align: center;
+  color: #555;
+}
+.contact a {
+  color: var(--accent-blue);
+  font-weight: 500;
+}
+
+/* Footer ajustes para não cortar */
+footer {
+  background: var(--text-dark); /* Fundo escuro para o rodapé */
+  color: var(--text-light);
+  text-align: center;
+  padding: var(--spacing-unit) calc(1.5 * var(--spacing-unit));
+  font-size: 0.85rem;
+  user-select: none;
+  margin-top: auto; /* Empurra o rodapé para baixo */
+  box-sizing: border-box;
+  width: 100%;
+  overflow-wrap: break-word;
+}
+
+/* Animações */
+@keyframes fadeInSlideUp {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  header {
+    padding: var(--spacing-unit);
+  }
+  header .logo {
+    font-size: 1.5rem;
+  }
+  nav {
+    gap: var(--spacing-unit);
+  }
+  nav a {
+    font-size: 0.9rem;
+    padding: 6px 10px;
+  }
+  main {
+    margin: calc(2 * var(--spacing-unit)) auto calc(3 * var(--spacing-unit));
+    padding: 0 var(--spacing-unit);
+  }
+  .hero {
+    padding: calc(3 * var(--spacing-unit)) var(--spacing-unit);
+  }
+  .hero h1 {
+    font-size: 2.2rem;
+  }
+  .hero p {
+    font-size: 1rem;
+  }
+  .btn-primary {
+    padding: 12px 24px;
+    font-size: 0.95rem;
+  }
+  /* Ajuste de espaçamento para todas as seções em telas menores */
+  section {
+    margin-top: calc(3 * var(--spacing-unit)); /* Espaçamento menor em mobile */
+    margin-bottom: calc(3 * var(--spacing-unit)); /* Espaçamento menor em mobile */
+    padding: var(--spacing-unit);
+  }
+  section h2 {
+    font-size: 1.8rem;
+    margin-bottom: calc(1.5 * var(--spacing-unit));
+  }
+  /* Ajuste para telas menores: cards em coluna única */
+  .category-products-grid {
+    display: flex;
+    flex-direction: column;
+    gap: calc(2 * var(--spacing-unit));
+    justify-content: center;
+    align-items: center;
+  }
+  .menu-card {
+    flex: 1 1 100%;
+    max-width: 100%;
+  }
+  .menu-grid > h3 {
+    text-align: center;
+    margin-top: calc(1.5 * var(--spacing-unit));
+    margin-bottom: calc(0.75 * var(--spacing-unit));
+  }
+  .menu-card img {
+    height: 140px;
+  }
+  .menu-info {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    flex-grow: 1;
+  }
+  .menu-title {
+    font-size: 1.1rem;
+  }
+  .menu-description {
+    font-size: 0.85rem;
+  }
+  .menu-price {
+    font-size: 1.05rem;
+  }
+  .btn-order {
+    padding: 10px 16px;
+    font-size: 0.9rem;
+  }
+  .contact {
+    padding: calc(1.5 * var(--spacing-unit));
+    margin: calc(3 * var(--spacing-unit)) auto; /* Garante que o margin-top/bottom seja aplicado e centralize */
+  }
+  .contact h3 {
+    font-size: 1.5rem;
+  }
+  .contact p {
+    font-size: 0.9rem;
+  }
+  footer {
+    padding: var(--spacing-unit);
+    font-size: 0.9rem;
+  }
+}
+
+/* Pop-up de notificação */
+#notification-popup {
+  position: fixed;
+  bottom: 24px;
+  left: 50%;
+  transform: translateX(-50%) translateY(100%);
+  background: var(--secondary-bg);
+  color: var(--accent-blue);
+  padding: 16px 24px;
+  border-radius: var(--border-radius-soft);
+  box-shadow: 0 8px 24px rgba(0, 122, 255, 0.2);
+  font-weight: 600;
+  font-size: 1rem;
+  min-width: 260px;
+  max-width: 90vw;
+  text-align: center;
+  z-index: 10000;
+  opacity: 0;
+  pointer-events: none;
+  user-select: none;
+  box-sizing: border-box;
+  transition: opacity 0.4s ease, transform 0.4s ease;
+}
+
+/* Mostrar pop-up: animação de slide para cima e fade in */
+#notification-popup.show {
+  opacity: 1;
+  pointer-events: auto;
+  transform: translateX(-50%) translateY(0);
+}
